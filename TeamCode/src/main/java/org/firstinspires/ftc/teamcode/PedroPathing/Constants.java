@@ -31,7 +31,7 @@ public class Constants {
         c.yPodName.set("backLeft");
         c.imuName.set("imu");
         c.xPodOffset.set(0.2943788773571028);
-        c.yPodOffset.set(-10.301634767489057);
+        c.yPodOffset.set(10.301634767489057);
         c.forwardTicksToInches.set(0.08283117580916116);
         c.strafeTicksToInches.set(0.0034853952899382974);
         c.xPodDirection.set(Encoder.REVERSE);
