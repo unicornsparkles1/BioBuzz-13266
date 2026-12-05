@@ -11,7 +11,7 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 
 public class Shooter {
 
-    public final DcMotor StateFarm;
+    public final DcMotor StateFarm;//VINDIH
     public final DcMotor VroomVroom;
 
     public final HardwareMap hardwareMap;
