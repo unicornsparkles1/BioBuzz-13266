@@ -12,13 +12,14 @@ import org.firstinspires.ftc.robotcore.external.Telemetry;
 public class Shooter {
 
     public final DcMotor StateFarm;
+    public final DcMotor VroomVroom;
 
     public final HardwareMap hardwareMap;
     public final Gamepad Driver2;
     public final Gamepad Driver1;
     public final Telemetry telemetry;
 
-    public static double POWER = 1.0;
+    public static double POWER = .85;
     public static double NOPOWER = 0.0;
 
     public Shooter(OpMode opMode) {
@@ -28,9 +29,13 @@ public class Shooter {
         telemetry = opMode.telemetry;
 
         StateFarm = hardwareMap.get(DcMotor.class, "StateFarm");
+        VroomVroom = hardwareMap.get(DcMotor.class, "VroomVroom");
+
 
         StateFarm.setDirection(DcMotorSimple.Direction.FORWARD);
         StateFarm.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
+        VroomVroom.setDirection(DcMotorSimple.Direction.REVERSE);
+        VroomVroom.setZeroPowerBehavior(DcMotor.ZeroPowerBehavior.BRAKE);
     }
 
     public void flyWheelTeleOp() {
@@ -44,14 +49,20 @@ public class Shooter {
     }
 
     public void forward() {
+
         StateFarm.setPower(POWER);
+        VroomVroom.setPower(POWER);
     }
 
     public void back() {
+
         StateFarm.setPower(-POWER);
+        VroomVroom.setPower(-POWER);
     }
 
     public void stop() {
+
         StateFarm.setPower(NOPOWER);
+        VroomVroom.setPower(NOPOWER);
     }
 }

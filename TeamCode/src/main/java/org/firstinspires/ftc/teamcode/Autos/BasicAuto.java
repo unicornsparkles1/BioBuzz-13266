@@ -14,7 +14,7 @@ private DcMotor leftBack;
 private DcMotor rightFront;
 private DcMotor rightBack;
 
-private double POWER = 1;
+private double POWER = .3;
 private double NOPOWER= 0;
 
 
