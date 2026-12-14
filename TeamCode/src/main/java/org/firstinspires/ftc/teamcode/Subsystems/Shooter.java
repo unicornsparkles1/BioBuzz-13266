@@ -47,6 +47,15 @@ public class Shooter {
             stop();
         }
     }
+    public void flyWheelSoloTeleOp() {
+        if (Driver1.dpad_down) {
+            forward();
+        } else if (Driver1.dpad_up) {
+            back();
+        } else {
+            stop();
+        }
+    }
 
     public void forward() {
 

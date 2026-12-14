@@ -36,6 +36,15 @@ public class Intake {
             none();
         }
     }
+    public void SoloTeleOp() {
+        if (fortnite.right_trigger > 0.1) {
+            go();
+        } else if (fortnite.left_trigger > 0.1) {
+            no();
+        } else {
+            none();
+        }
+    }
 
     public void go() {
         biteof27.setPower(POWER);
