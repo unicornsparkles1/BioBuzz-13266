@@ -1,3 +1,4 @@
+/*
 package org.firstinspires.ftc.teamcode.Subsystems;
 
 import com.qualcomm.robotcore.eventloop.opmode.OpMode;
@@ -15,7 +16,7 @@ public class FlyWheelTuner extends OpMode {
    public double highVelocity =1500;
    public double lowVelocity = 900;
 
-   boolean curTargetVelocity = highVelocity;
+   double curTargetVelocity = highVelocity;
 
    double F = 0;
    double P = 0;
@@ -32,7 +33,7 @@ public class FlyWheelTuner extends OpMode {
 
         PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, F);
         flywheelMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
-        telemetry.addData(lineCaption: "Init complete");
+        telemetry.addData(lineCaption:"Init complete");
     }
 
 
@@ -45,7 +46,8 @@ public class FlyWheelTuner extends OpMode {
        if (gamepad1.yWasPressed()) {
            if (curTargetVelocity) = highVelocity){
                curTargetVelocity = lowVelocity;
-               } else { curTargetVelocity = highVelocity;
+               }
+           else { curTargetVelocity = highVelocity;
            }
 
            if (gamepad1.bWasPressed()) {
@@ -59,7 +61,7 @@ public class FlyWheelTuner extends OpMode {
            if (gamepad1.dpadLeftWasPressed()) {
                F -= stepSizes[stepIndex];
            }
-               if (gamepad1.dpadRightWasPressed()) {
+           if (gamepad1.dpadRightWasPressed()) {
                    F += stepSizes[stepIndex];
                }
        }
@@ -78,9 +80,23 @@ public class FlyWheelTuner extends OpMode {
 
 
                }
+             // set new PIDF coefficients
+             PIDFCoefficients pidfCoefficients = new PIDFCoefficients(P, 0, 0, F);
+             flywheelMotor.setPIDFCoefficients(DcMotor.RunMode.RUN_USING_ENCODER, pidfCoefficients);
 
+             // set velocity
+             flywheelMotor.setVelocity(curTargetVelocity);
 
+             double curVelocity = flywheelMotor.getVelocity();
+             double error = curTargetVelocity - curVelocity;
 
+            telemetry.addData (caption: "Target Velocity", curTargetVelocity);
+            telemetry.addData(caption: "Current Velocity", format: "%.2f", curVelocity);
+            telemetry.addData(caption: "Error", format: "%.2f", error);
+            telemetry.addLine(lineCaption: "--------------------------");
+            telemetry.addData(caption: "Tuning P", format: "%.4f (D-Pad U/D)", P);
+            telemetry.addData(caption: "Tuning F", format: "%.4f (D-Pad L/R)", F);
+            telemetry.addData(caption: "Step Size", format: "%.4f (B Button)", stepSizes[stepIndex]);
     }
 }
 
@@ -88,3 +104,4 @@ public class FlyWheelTuner extends OpMode {
 
 
 
+*/
